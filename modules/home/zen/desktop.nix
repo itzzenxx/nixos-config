@@ -11,7 +11,7 @@
 
 {
   imports = [ ./default.nix ];
-  
+
   home.packages = with pkgs; [
     vlc
     yubioath-flutter

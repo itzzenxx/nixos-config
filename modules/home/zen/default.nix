@@ -12,6 +12,11 @@
 {
   home.stateVersion = "25.11"; # match your system.stateVersion
 
+  home.packages = with pkgs; [
+    ldns
+    nixfmt
+  ];
+
   programs = {
     fish = {
       enable = true;

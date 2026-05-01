@@ -6,7 +6,7 @@
 }:
 
 {
-  environment.systemPackages = with pkgs; [];
+  environment.systemPackages = with pkgs; [ ];
 
   imports = [ ./users.nix ];
 
