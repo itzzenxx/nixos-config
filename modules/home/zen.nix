@@ -23,9 +23,7 @@
     pika-backup
     gnomeExtensions.alphabetical-app-grid
     kdePackages.kleopatra
-    steam
-    libressl
-    ldns
+    inputs.agenix.packages."${system}".default
   ];
 
   dconf.settings = {
@@ -92,9 +90,6 @@
       enable = true;
     };
     keepassxc = {
-      enable = true;
-    };
-    ssh = {
       enable = true;
     };
     discord = {

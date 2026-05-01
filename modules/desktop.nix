@@ -6,26 +6,46 @@
 }:
 
 {
-  # Pipewire
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    pulse.enable = true;
-  };
 
-  # GNOME + GDM
   services = {
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
     udev.packages = [ pkgs.yubikey-personalization ];
     pcscd.enable = true;
+    pipewire = {
+      enable = true;
+      pulse.enable = true;
+    };
+    gnome = {
+      core-apps.enable = true;
+      core-developer-tools.enable = false;
+      games.enable = false;
+    };
   };
 
-  # VPN
-  services.mullvad-vpn = {
-      enable = true;
-      package = pkgs.mullvad-vpn;
-  };
+  programs.gnupg.agent.pinentryPackage = with pkgs; pinentry-gnome3;
+
+  # Trim down the default GNOME install
+  environment.gnome.excludePackages = with pkgs; [
+    decibels
+    epiphany
+    gnome-connections
+    gnome-tour
+    gnome-music
+    gnome-user-docs
+    seahorse
+    showtime
+  ];
+
+  # Desktop-specific packages
+  environment.systemPackages = with pkgs; [
+    htop
+    fastfetch
+  ];
+
+  # bluetooth
+  hardware.bluetooth.enable = true;
 
   # plymouth
   boot = {
@@ -44,26 +64,4 @@
     loader.timeout = 0;
   };
 
-  # Trim down the default GNOME install
-  services.gnome = {
-    core-apps.enable = true;
-    core-developer-tools.enable = false;
-    games.enable = false;
-  };
-  environment.gnome.excludePackages = with pkgs; [
-    decibels
-    epiphany
-    gnome-connections
-    gnome-tour
-    gnome-music
-    gnome-user-docs
-    seahorse
-    showtime
-  ];
-
-  # Desktop-specific packages
-  environment.systemPackages = with pkgs; [
-    htop
-    fastfetch
-  ];
 }

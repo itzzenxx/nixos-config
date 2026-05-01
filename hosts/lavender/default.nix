@@ -11,6 +11,7 @@
 
     ../../modules/common.nix
     ../../modules/desktop.nix
+    ../../modules/games.nix
     ../../modules/users.nix
   ];
 
@@ -21,8 +22,10 @@
     platform = "ipu6epmtl";
   };
 
-  services.fprintd.enable = true;
-
+  services = {
+    fprintd.enable = true;
+  };
+  
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 

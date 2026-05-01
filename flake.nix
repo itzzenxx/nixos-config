@@ -4,14 +4,16 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, agenix, ... }:
     let
       mkUnstable = system: import nixpkgs-unstable {
         inherit system;
@@ -29,6 +31,8 @@
         };
         modules = [
           ./hosts/lavender/default.nix
+
+          agenix.nixosModules.default
 
           home-manager.nixosModules.home-manager
           {
