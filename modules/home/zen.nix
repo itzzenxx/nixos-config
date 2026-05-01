@@ -23,7 +23,6 @@
     pika-backup
     gnomeExtensions.alphabetical-app-grid
     kdePackages.kleopatra
-    inputs.agenix.packages."${system}".default
   ];
 
   dconf.settings = {

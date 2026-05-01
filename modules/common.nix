@@ -109,6 +109,7 @@
         ];
       };
     };
+    openssh.enable = true;
   };
 
   # Locale & timezone
