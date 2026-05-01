@@ -12,16 +12,16 @@
 {
   home.stateVersion = "25.11"; # match your system.stateVersion
 
-  # Packages managed by home-manager (user-level, not system-wide)
-  home.packages = with pkgs; [];
-
   programs = {
-    home-manager.enable = true;
     fish = {
       enable = true;
       functions = {
-        fish_greeting = '''';
+        fish_greeting = ''
+          printf "$(${pkgs.fortune}/bin/fortune|${pkgs.cowsay}/bin/cowsay)\n\n$(date)\n\n"
+        '';
       };
     };
+    fastfetch.enable = true;
+    htop.enable = true;
   };
 }

@@ -8,11 +8,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-
-    ../../modules/common.nix
-    ../../modules/desktop.nix
-    ../../modules/games.nix
-    ../../modules/users.nix
+    ../../modules/nixos/desktop.nix
   ];
 
   networking.hostName = "lulu";
@@ -27,6 +23,8 @@
       "pcie_aspm.policy=performance"
     ];
   };
+
+  hardware.graphics.enable = true;
 
   # Set to the NixOS release you first installed on this machine.
   # Do NOT change this value after the initial install.

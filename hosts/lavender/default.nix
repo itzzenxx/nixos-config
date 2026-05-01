@@ -8,12 +8,13 @@
 {
   imports = [
     ./hardware-configuration.nix
-
-    ../../modules/common.nix
-    ../../modules/desktop.nix
-    ../../modules/games.nix
-    ../../modules/users.nix
+    ../../modules/nixos/desktop.nix
   ];
+
+  home-manager.users = {
+    zen = import ../../modules/home/zen/desktop.nix;
+    root = import ../../modules/home/root/desktop.nix;
+  };
 
   networking.hostName = "lavender";
 
@@ -23,10 +24,24 @@
       efi.canTouchEfiVariables = true;
     };
   };
-  
-  hardware.ipu6 = {
-    enable = true;
-    platform = "ipu6epmtl";
+
+  hardware = {
+    enableRedistributableFirmware = true;
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        vpl-gpu-rt
+      ];
+    };
+    ipu6 = {
+      enable = true;
+      platform = "ipu6epmtl";
+    };
+  };
+
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";
   };
 
   services = {

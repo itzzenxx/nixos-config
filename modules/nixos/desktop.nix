@@ -6,7 +6,10 @@
 }:
 
 {
-  # Networking
+  imports = [ ./default.nix ];
+
+  security.rtkit.enable = true;
+
   networking = {
     nameservers = [
       "127.0.0.1"
@@ -26,30 +29,23 @@
   };
 
   services = {
+    printing.enable = true;
     dnsmasq = {
       enable = true;
       settings = {
-        # Forward all queries to stubby
         server = [
           "127.0.0.1#8053"
         ];
-
-        # Only listen locally
         listen-address = [
           "127.0.0.1"
           "::1"
         ];
         bind-interfaces = true;
-
-        # Caching
         cache-size = 1000;
         min-cache-ttl = 60;
-
-        # Don't read /etc/resolv.conf (we're managing DNS ourselves)
         no-resolv = true;
       };
     };
-
     stubby = {
       enable = true;
       settings = {
@@ -109,30 +105,90 @@
         ];
       };
     };
-    openssh.enable = true;
+    chrony = {
+      enable = true;
+      servers = [
+        "north-america.pool.ntp.org"
+      ];
+    };
   };
 
-  # Locale & timezone
   time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # Common system packages available on every host
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-  ];
-
-  programs = {
-    gnupg.agent.enable = true;
-    fish.enable = true;
+  services = {
+    displayManager.gdm.enable = true;
+    desktopManager.gnome.enable = true;
+    udev.packages = [ pkgs.yubikey-personalization ];
+    pcscd.enable = true;
+    pipewire = {
+      enable = true;
+      pulse.enable = true;
+    };
+    gnome = {
+      core-apps.enable = true;
+      core-developer-tools.enable = false;
+      games.enable = false;
+      gnome-browser-connector.enable = false;
+    };
   };
 
-  # Allow unfree packages globally (remove if you prefer to stay fully free)
-  nixpkgs.config.allowUnfree = true;
+  programs = {
+    dconf.profiles.user.databases = [
+      {
+        settings = {
+          "org/gnome/mutter" = {
+            experimental-features = [
+              "scale-monitor-framebuffer"
+              "variable-refresh-rate"
+              "xwayland-native-scaling"
+              "autoclose-xwayland"
+            ];
+          };
+        };
+      }
+    ];
+    gnupg.agent = {
+      enable = true;
+      pinentryPackage = with pkgs; pinentry-gnome3;
+    };
+    steam.enable = true;
+  };
 
-  # Enable flakes and the new nix CLI
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
+  environment.gnome.excludePackages = with pkgs; [
+    decibels
+    epiphany
+    gnome-connections
+    gnome-tour
+    gnome-music
+    gnome-user-docs
+    seahorse
+    showtime
   ];
+
+  environment.systemPackages = with pkgs; [ ];
+
+  hardware = {
+    bluetooth.enable = true;
+    ledger.enable = true;
+    steam-hardware.enable = true;
+  };
+
+  boot = {
+    initrd.systemd.enable = true;
+    plymouth = {
+      enable = true;
+      theme = "bgrt";
+    };
+    consoleLogLevel = 3;
+    initrd.verbose = false;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+      "systemd.show_status=auto"
+    ];
+    loader.timeout = 0;
+  };
+
+  nixpkgs.config.allowUnfree = true;
 }

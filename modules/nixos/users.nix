@@ -7,7 +7,7 @@
 
 {
   age.secrets.userlogin = {
-    file = ../secrets/userlogin.age;
+    file = ../../secrets/userlogin.age;
     owner = "root";
   };
 
@@ -21,7 +21,6 @@
           "wheel"
           "networkmanager"
         ];
-        packages = with pkgs; [ ];
         shell = pkgs.fish;
       };
       root = {
@@ -29,14 +28,8 @@
         extraGroups = [
           "wheel"
         ];
-        packages = with pkgs; [ ];
         shell = pkgs.fish;
       };
     };
-  };
-
-  home-manager.users = {
-    zen = import ./home/zen.nix;
-    root = import ./home/root.nix;
   };
 }

@@ -10,19 +10,19 @@
 }:
 
 {
-  home.stateVersion = "25.11"; # match your system.stateVersion
-
-  # Packages managed by home-manager (user-level, not system-wide)
+  imports = [ ./default.nix ];
+  
   home.packages = with pkgs; [
-    obsidian
     vlc
     yubioath-flutter
     signal-desktop
     newsflash
-    nixfmt
     pika-backup
     gnomeExtensions.alphabetical-app-grid
     kdePackages.kleopatra
+    libreoffice
+    ledger-live-desktop
+    monero-gui
   ];
 
   dconf.settings = {
@@ -31,6 +31,9 @@
       enabled-extensions = [
         "AlphabeticalAppGrid@stuarthayhurst"
       ];
+    };
+    "org/gnome/Console" = {
+      theme = "auto";
     };
   };
 
@@ -82,25 +85,49 @@
         };
       };
     };
-    thunderbird = {
-      enable = true;
-    };
+    thunderbird.enable = true;
     vscode = {
       enable = true;
+      profiles.default = {
+        enableUpdateCheck = false;
+        userSettings = {
+          "chat.disableAIFeatures" = true;
+          "chat.agent.enabled" = false;
+          "telemetry.telemetryLevel" = "off";
+          "telemetry.feedback.enabled" = false;
+          "telemetry.editStats.enabled" = false;
+          "workbench.sideBar.location" = "right";
+          "workbench.activityBar.compact" = true;
+          "workbench.colorTheme" = "Light 2026";
+        };
+      };
     };
     keepassxc = {
       enable = true;
+      autostart = true;
     };
-    discord = {
+    discord.enable = true;
+    obsidian.enable = true;
+    yt-dlp = {
       enable = true;
+      package = with pkgs; yt-dlp-light;
     };
-    fish = {
+  };
+
+  services = {
+    ssh-agent.enable = true;
+    syncthing = {
       enable = true;
-      functions = {
-        fish_greeting = ''
-          printf "$(${pkgs.fortune}/bin/fortune|${pkgs.cowsay}/bin/cowsay)\n\n$(date)\n\n"
-        '';
+      settings.options = {
+        urAccepted = -1;
       };
+    };
+  };
+
+  xdg = {
+    enable = true;
+    autostart = {
+      enable = true;
     };
   };
 }
