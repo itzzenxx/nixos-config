@@ -115,7 +115,6 @@
   };
 
   services = {
-    ssh-agent.enable = true;
     syncthing = {
       enable = true;
       settings.options = {
