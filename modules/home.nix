@@ -24,6 +24,8 @@
     gnomeExtensions.alphabetical-app-grid
     kdePackages.kleopatra
     steam
+    libressl
+    ldns
   ];
 
   dconf.settings = {
@@ -97,6 +99,14 @@
     };
     discord = {
       enable = true;
+    };
+    fish = {
+      enable = true;
+      functions = {
+        fish_greeting = ''
+          printf "$(${pkgs.fortune}/bin/fortune|${pkgs.cowsay}/bin/cowsay)\n\n$(date)\n\n"
+        '';
+      };
     };
   };
 }

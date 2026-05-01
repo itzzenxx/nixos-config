@@ -83,9 +83,14 @@
     wget
   ];
 
-  programs.gnupg.agent = with pkgs; {
-    enable = true;
-    pinentryPackage = pinentry-gnome3;
+  programs = {
+    gnupg.agent = with pkgs; {
+      enable = true;
+      pinentryPackage = pinentry-gnome3;
+    };
+    fish = {
+      enable = true;
+    };
   };
 
   # Allow unfree packages globally (remove if you prefer to stay fully free)

@@ -13,7 +13,7 @@
       "networkmanager"
     ];
     packages = with pkgs; [ ];
-    shell = pkgs.bash;
+    shell = pkgs.fish;
   };
 
   home-manager.users.zen = import ./home.nix;
