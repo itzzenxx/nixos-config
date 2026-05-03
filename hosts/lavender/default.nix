@@ -46,6 +46,7 @@
 
   services = {
     fprintd.enable = true;
+    fwupd.enable = true;
   };
 
   # Set to the NixOS release you first installed on this machine.

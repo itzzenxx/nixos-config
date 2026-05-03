@@ -23,6 +23,12 @@
     libreoffice
     ledger-live-desktop
     monero-gui
+    gimp
+    inkscape
+    space-cadet-pinball
+    openttd
+    nicotine-plus
+    qbittorrent
   ];
 
   dconf.settings = {
@@ -91,21 +97,18 @@
       profiles.default = {
         enableUpdateCheck = false;
         userSettings = {
-          "chat.disableAIFeatures" = true;
-          "chat.agent.enabled" = false;
-          "telemetry.telemetryLevel" = "off";
-          "telemetry.feedback.enabled" = false;
-          "telemetry.editStats.enabled" = false;
-          "workbench.sideBar.location" = "right";
-          "workbench.activityBar.compact" = true;
-          "workbench.colorTheme" = "Light 2026";
+          chat.disableAIFeatures = true;
+          chat.agent.enabled = false;
+          telemetry.telemetryLevel = "off";
+          telemetry.feedback.enabled = false;
+          telemetry.editStats.enabled = false;
+          workbench.sideBar.location = "right";
+          workbench.activityBar.compact = true;
+          workbench.colorTheme = "Light 2026";
         };
       };
     };
-    keepassxc = {
-      enable = true;
-      autostart = true;
-    };
+    keepassxc.enable = true;
     discord.enable = true;
     obsidian.enable = true;
     yt-dlp = {

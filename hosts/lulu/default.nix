@@ -25,6 +25,7 @@
   };
 
   hardware.graphics.enable = true;
+  services.fwupd.enable = true;
 
   # Set to the NixOS release you first installed on this machine.
   # Do NOT change this value after the initial install.

@@ -11,13 +11,11 @@
   security.rtkit.enable = true;
 
   networking = {
-    nameservers = [
-      "127.0.0.1"
-      "::1"
-    ];
+    nameservers = [ ];
+    stevenblack.enable = true;
     networkmanager = {
       enable = true;
-      dns = "none";
+      dns = "systemd-resolved";
       ethernet.macAddress = "random";
       wifi = {
         backend = "iwd";
@@ -30,78 +28,17 @@
 
   services = {
     printing.enable = true;
-    dnsmasq = {
+    resolved = {
       enable = true;
-      settings = {
-        server = [
-          "127.0.0.1#8053"
-        ];
-        listen-address = [
-          "127.0.0.1"
-          "::1"
-        ];
-        bind-interfaces = true;
-        cache-size = 1000;
-        min-cache-ttl = 60;
-        no-resolv = true;
-      };
-    };
-    stubby = {
-      enable = true;
-      settings = {
-        resolution_type = "GETDNS_RESOLUTION_STUB";
-        dns_transport_list = [ "GETDNS_TRANSPORT_TLS" ];
-        tls_authentication = "GETDNS_AUTHENTICATION_REQUIRED";
-        tls_query_padding_blocksize = 128;
-        edns_client_subnet_private = 1;
-        idle_timeout = 10000;
-        listen_addresses = [
-          {
-            address_data = "127.0.0.1";
-            port = 8053;
-          }
-        ];
-        upstream_recursive_servers = [
-          {
-            address_data = "9.9.9.9";
-            tls_auth_name = "dns.quad9.net";
-            tls_pubkey_pinset = [
-              {
-                digest = "sha256";
-                value = "i2kObfz0qIKCGNWt7MjBUeSrh0Dyjb0/zWINImZES+I=";
-              }
-            ];
-          }
-          {
-            address_data = "149.112.112.112";
-            tls_auth_name = "dns.quad9.net";
-            tls_pubkey_pinset = [
-              {
-                digest = "sha256";
-                value = "i2kObfz0qIKCGNWt7MjBUeSrh0Dyjb0/zWINImZES+I=";
-              }
-            ];
-          }
-          {
-            address_data = "2620:fe::fe";
-            tls_auth_name = "dns.quad9.net";
-            tls_pubkey_pinset = [
-              {
-                digest = "sha256";
-                value = "i2kObfz0qIKCGNWt7MjBUeSrh0Dyjb0/zWINImZES+I=";
-              }
-            ];
-          }
-          {
-            address_data = "2620:fe::9";
-            tls_auth_name = "dns.quad9.net";
-            tls_pubkey_pinset = [
-              {
-                digest = "sha256";
-                value = "i2kObfz0qIKCGNWt7MjBUeSrh0Dyjb0/zWINImZES+I=";
-              }
-            ];
-          }
+      settings.Resolve = {
+        DNSSEC = "allow-downgrade";
+        Domains = [ ];
+        DNSOverTLS = "opportunistic";
+        FallbackDNS = [
+          "9.9.9.9#dns.quad9.net"
+          "2620:fe::fe#dns.quad9.net"
+          "149.112.112.112#dns.quad9.net"
+          "2620:fe::9#dns.quad9.net"
         ];
       };
     };
@@ -131,6 +68,10 @@
       games.enable = false;
       gnome-browser-connector.enable = false;
     };
+    mullvad-vpn = {
+      enable = true;
+      package = with pkgs; mullvad-vpn;
+    };
   };
 
   programs = {
@@ -145,6 +86,10 @@
               "autoclose-xwayland"
             ];
           };
+          "org/virt-manager/virt-manager/connections" = {
+            autoconnect = [ "qemu:///system" ];
+            uris = [ "qemu:///system" ];
+          };
         };
       }
     ];
@@ -153,6 +98,12 @@
       pinentryPackage = with pkgs; pinentry-gnome3;
     };
     steam.enable = true;
+    virt-manager.enable = true;
+  };
+
+  virtualisation = {
+    libvirtd.enable = true;
+    spiceUSBRedirection.enable = true;
   };
 
   environment.gnome.excludePackages = with pkgs; [

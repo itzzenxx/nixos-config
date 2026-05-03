@@ -20,6 +20,7 @@
         extraGroups = [
           "wheel"
           "networkmanager"
+          "libvirtd"
         ];
         shell = pkgs.fish;
       };
