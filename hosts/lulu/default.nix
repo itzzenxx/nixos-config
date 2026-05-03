@@ -11,6 +11,11 @@
     ../../modules/nixos/desktop.nix
   ];
 
+  home-manager.users = {
+    zen = import ../../modules/home/zen/desktop.nix;
+    root = import ../../modules/home/root/desktop.nix;
+  };
+
   networking.hostName = "lulu";
 
   boot = {
