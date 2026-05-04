@@ -8,7 +8,10 @@
 {
   imports = [ ./default.nix ];
 
-  security.rtkit.enable = true;
+  age.secrets.yubikey = {
+    file = ../../secrets/yubikey.age;
+    owner = "root";
+  };
 
   networking = {
     nameservers = [ ];
@@ -47,6 +50,29 @@
       servers = [
         "north-america.pool.ntp.org"
       ];
+    };
+  };
+
+  security = {
+    apparmor = {
+      enable = true;
+      enableCache = true;
+    };
+    tpm2.enable = true;
+    rtkit.enable = true;
+    pam = {
+      services = {
+        login.u2fAuth = true;
+        sudo.u2fAuth = true;
+      };
+      u2f = {
+        enable = true;
+        settings = {
+          interactive = true;
+          cue = true;
+          authfile = config.age.secrets.yubikey.path;
+        };
+      };
     };
   };
 

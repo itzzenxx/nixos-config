@@ -16,7 +16,6 @@
     vlc
     yubioath-flutter
     signal-desktop
-    newsflash
     pika-backup
     gnomeExtensions.alphabetical-app-grid
     kdePackages.kleopatra
@@ -29,6 +28,7 @@
     openttd
     nicotine-plus
     qbittorrent
+    bleachbit
   ];
 
   dconf.settings = {
@@ -58,37 +58,7 @@
       policies = {
         DisableTelemetry = true;
         DisableFirefoxStudies = true;
-        ExtensionSettings = {
-          "uBlock0@raymondhill.net" = {
-            default_area = "navbar";
-            install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-            installation_mode = "force_installed";
-            private_browsing = true;
-          };
-        };
-        FirefoxHome = {
-          Search = true;
-          TopSites = false;
-          SponsoredTopSites = false;
-          Highlights = false;
-          Pocket = false;
-          Stories = false;
-          SponsoredPocket = false;
-          SponsoredStories = false;
-          Snippets = false;
-          Locked = true;
-        };
-        SearchEngines = {
-          Default = "DuckDuckGo";
-          Remove = [
-            "Google"
-            "Bing"
-            "Amazon.com"
-            "Wikipedia (en)"
-            "Perplexity"
-            "eBay"
-          ];
-        };
+        SearchEngines.Default = "DuckDuckGo";
       };
     };
     thunderbird.enable = true;

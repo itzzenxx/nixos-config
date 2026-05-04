@@ -15,4 +15,9 @@ in
     lavender
     lulu
   ];
+  "yubikey.age".publicKeys = [
+    zen
+    lavender
+    lulu
+  ];
 }
