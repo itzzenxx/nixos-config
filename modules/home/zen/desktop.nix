@@ -45,6 +45,10 @@
 
   programs = {
     home-manager.enable = true;
+    gpg = {
+      enable = true;
+      scdaemonSettings.disable-ccid = true;
+    };
     git = {
       enable = true;
       settings.user = {

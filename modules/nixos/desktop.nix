@@ -68,9 +68,10 @@
       u2f = {
         enable = true;
         settings = {
-          interactive = true;
-          cue = true;
           authfile = config.age.secrets.yubikey.path;
+          cue = true;
+          interactive = false;
+          origin = "pam://yubi";
         };
       };
     };
