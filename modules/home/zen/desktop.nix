@@ -19,6 +19,7 @@
       signal-desktop
       pika-backup
       gnomeExtensions.alphabetical-app-grid
+      gnomeExtensions.appindicator
       kdePackages.kleopatra
       libreoffice
       ledger-live-desktop
@@ -39,6 +40,7 @@
       disable-user-extensions = false;
       enabled-extensions = [
         "AlphabeticalAppGrid@stuarthayhurst"
+        "appindicatorsupport@rgcjonas.gmail.com"
       ];
     };
     "org/gnome/Console" = {
@@ -92,6 +94,7 @@
       enable = true;
       package = with pkgs; yt-dlp-light;
     };
+    prismlauncher.enable = true;
   };
 
   services = {
@@ -107,6 +110,21 @@
     enable = true;
     autostart = {
       enable = true;
+      entries = with pkgs; [
+        (pkgs.writeText "discord-autostart.desktop" ''
+          [Desktop Entry]
+          Exec=Discord --start-minimized
+          Icon=discord
+          Name=Discord
+          StartupWMClass=discord
+          Type=Application
+          Version=1.5
+        '')
+        "${keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop"
+        "${mullvad-vpn}/share/applications/mullvad-vpn.desktop"
+        "${signal-desktop}/share/applications/signal.desktop"
+      ];
+      readOnly = true;
     };
   };
 }
