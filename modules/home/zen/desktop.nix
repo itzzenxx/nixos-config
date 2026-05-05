@@ -12,24 +12,27 @@
 {
   imports = [ ./default.nix ];
 
-  home.packages = with pkgs; [
-    vlc
-    yubioath-flutter
-    signal-desktop
-    pika-backup
-    gnomeExtensions.alphabetical-app-grid
-    kdePackages.kleopatra
-    libreoffice
-    ledger-live-desktop
-    monero-gui
-    gimp
-    inkscape
-    space-cadet-pinball
-    openttd
-    nicotine-plus
-    qbittorrent
-    bleachbit
-  ];
+  home = {
+    packages = with pkgs; [
+      vlc
+      yubioath-flutter
+      signal-desktop
+      pika-backup
+      gnomeExtensions.alphabetical-app-grid
+      kdePackages.kleopatra
+      libreoffice
+      ledger-live-desktop
+      monero-gui
+      gimp
+      inkscape
+      space-cadet-pinball
+      openttd
+      nicotine-plus
+      qbittorrent
+      bleachbit
+    ];
+    file.".local/share/icons/Adwaita".source = with pkgs; "${adwaita-icon-theme}/share/icons/Adwaita";
+  };
 
   dconf.settings = {
     "org/gnome/shell" = {

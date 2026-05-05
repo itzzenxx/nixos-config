@@ -47,8 +47,14 @@
     };
     chrony = {
       enable = true;
+      enableNTS = true;
       servers = [
-        "north-america.pool.ntp.org"
+        "time.cloudflare.com"
+        "ntppool1.time.nl"
+        "nts.netnod.se"
+        "ptbtime1.ptb.de"
+        "time.dfm.dk"
+        "time.cifelli.xyz"
       ];
     };
   };
@@ -61,6 +67,7 @@
     tpm2.enable = true;
     rtkit.enable = true;
     pam = {
+      enableFscrypt = true;
       services = {
         login.u2fAuth = true;
         sudo.u2fAuth = true;
@@ -133,18 +140,20 @@
     spiceUSBRedirection.enable = true;
   };
 
-  environment.gnome.excludePackages = with pkgs; [
-    decibels
-    epiphany
-    gnome-connections
-    gnome-tour
-    gnome-music
-    gnome-user-docs
-    seahorse
-    showtime
-  ];
-
-  environment.systemPackages = with pkgs; [ ];
+  environment = {
+    sessionVariables.NIXOS_OZONE_WL = "1";
+    gnome.excludePackages = with pkgs; [
+      decibels
+      epiphany
+      gnome-connections
+      gnome-tour
+      gnome-music
+      gnome-user-docs
+      seahorse
+      showtime
+    ];
+    systemPackages = with pkgs; [ ];
+  };
 
   hardware = {
     bluetooth.enable = true;
