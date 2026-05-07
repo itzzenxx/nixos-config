@@ -31,6 +31,7 @@
       nicotine-plus
       qbittorrent
       bleachbit
+      cryptomator
     ];
     file.".local/share/icons/Adwaita".source = with pkgs; "${adwaita-icon-theme}/share/icons/Adwaita";
   };
