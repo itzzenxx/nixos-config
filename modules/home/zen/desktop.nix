@@ -14,12 +14,15 @@
 
   home = {
     packages = with pkgs; [
+      bleachbit
+      cryptomator
+      gnomeExtensions.alphabetical-app-grid
+      gnomeExtensions.appindicator
+      gnomeExtensions.caffeine
       vlc
       yubioath-flutter
       signal-desktop
       pika-backup
-      gnomeExtensions.alphabetical-app-grid
-      gnomeExtensions.appindicator
       kdePackages.kleopatra
       libreoffice
       ledger-live-desktop
@@ -29,9 +32,6 @@
       space-cadet-pinball
       openttd
       nicotine-plus
-      qbittorrent
-      bleachbit
-      cryptomator
     ];
     file.".local/share/icons/Adwaita".source = with pkgs; "${adwaita-icon-theme}/share/icons/Adwaita";
   };
@@ -42,6 +42,7 @@
       enabled-extensions = [
         "AlphabeticalAppGrid@stuarthayhurst"
         "appindicatorsupport@rgcjonas.gmail.com"
+        "caffeine@patapon.info"
       ];
     };
     "org/gnome/Console" = {
