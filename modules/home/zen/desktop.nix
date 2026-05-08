@@ -112,6 +112,7 @@
     autostart = {
       enable = true;
       entries = with pkgs; [
+        "${cryptomator}/share/applications/org.cryptomator.Cryptomator.desktop"
         (pkgs.writeText "discord-autostart.desktop" ''
           [Desktop Entry]
           Exec=Discord --start-minimized
