@@ -3,24 +3,33 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    agenix.url = "github:ryantm/agenix";
-    home-manager.url = "github:nix-community/home-manager";
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.0.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       home-manager,
       agenix,
+      lanzaboote,
       ...
     }:
     let
       mkUnstable =
         system:
-        import nixpkgs-unstable {
+        import nixpkgs {
           inherit system;
           config.allowUnfree = true;
         };
@@ -44,6 +53,24 @@
               home-manager.useGlobalPkgs = true; # reuse the system nixpkgs
               home-manager.useUserPackages = true; # install into users' profiles
             }
+
+            lanzaboote.nixosModules.lanzaboote
+            (
+              { pkgs, lib, ... }:
+              {
+
+                environment.systemPackages = with pkgs; [
+                  sbctl
+                ];
+                boot = {
+                  loader.systemd-boot.enable = lib.mkForce false;
+                  lanzaboote = {
+                    enable = true;
+                    pkiBundle = "/var/lib/sbctl";
+                  };
+                };
+              }
+            )
           ];
         };
         lulu = nixpkgs.lib.nixosSystem {
@@ -63,6 +90,24 @@
               home-manager.useGlobalPkgs = true; # reuse the system nixpkgs
               home-manager.useUserPackages = true; # install into users' profiles
             }
+
+            lanzaboote.nixosModules.lanzaboote
+            (
+              { pkgs, lib, ... }:
+              {
+
+                environment.systemPackages = with pkgs; [
+                  sbctl
+                ];
+                boot = {
+                  loader.systemd-boot.enable = lib.mkForce false;
+                  lanzaboote = {
+                    enable = true;
+                    pkiBundle = "/var/lib/sbctl";
+                  };
+                };
+              }
+            )
           ];
         };
       };
