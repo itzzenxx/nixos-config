@@ -15,10 +15,11 @@
   home = {
     packages = with pkgs; [
       bleachbit
-      cryptomator
+      dconf-editor
       gnomeExtensions.alphabetical-app-grid
       gnomeExtensions.appindicator
       gnomeExtensions.caffeine
+      gnomeExtensions.removable-drive-menu
       vlc
       yubioath-flutter
       signal-desktop
@@ -29,6 +30,7 @@
       monero-gui
       gimp
       inkscape
+      qbittorrent
       space-cadet-pinball
       openttd
       nicotine-plus
@@ -43,6 +45,7 @@
         "AlphabeticalAppGrid@stuarthayhurst"
         "appindicatorsupport@rgcjonas.gmail.com"
         "caffeine@patapon.info"
+        "drive-menu@gnome-shell-extensions.gcampax.github.com"
       ];
     };
     "org/gnome/Console" = {
@@ -113,7 +116,6 @@
     autostart = {
       enable = true;
       entries = with pkgs; [
-        "${cryptomator}/share/applications/org.cryptomator.Cryptomator.desktop"
         (pkgs.writeText "discord-autostart.desktop" ''
           [Desktop Entry]
           Exec=Discord --start-minimized

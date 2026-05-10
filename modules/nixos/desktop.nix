@@ -30,6 +30,7 @@
   };
 
   services = {
+    tor.enable = true;
     printing.enable = true;
     resolved = {
       enable = true;
